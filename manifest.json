@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "doopath.tg-ws-proxy",
+  "name": "TG WS Proxy",
+  "version": "0.1.0",
+  "author": "doopath",
+  "description": "Start, stop, and connect to the tg-ws-proxy Telegram MTProto proxy from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "TG WS Proxy",
+    "description": "Status and controls for the tg-ws-proxy user service",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
