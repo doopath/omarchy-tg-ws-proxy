@@ -36,7 +36,8 @@ user-юнита `tg-ws-proxy`, левый клик открывает панел
 ## Требования
 
 - **Omarchy 4.x** с шеллом `omarchy-shell` (Quickshell).
-- User-юнит `tg-ws-proxy.service`, запускающий прокси с `--secret`
+- Прокси [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) и
+  user-юнит `tg-ws-proxy.service`, запускающий его с `--secret`
   (например `~/.local/share/tg-ws-proxy/venv/bin/python -m proxy.tg_ws_proxy
   --port 1443 --secret <hex>`).
 - **Telegram Desktop**, зарегистрированный на `x-scheme-handler/tg`
@@ -45,15 +46,22 @@ user-юнита `tg-ws-proxy`, левый клик открывает панел
 ## Установка
 
 ```bash
-ln -sfn ~/Files/code/omarchy-tg-ws-proxy ~/.config/omarchy/plugins/doopath.tg-ws-proxy
-omarchy-shell shell rescanPlugins
+omarchy plugin add https://github.com/doopath/omarchy-tg-ws-proxy.git --enable --yes
+```
+
+Команда клонирует плагин в `~/.config/omarchy/plugins/doopath.tg-ws-proxy` и
+включает его в правой секции бара. Если плагин уже добавлен, но выключен:
+
+```bash
 omarchy plugin enable doopath.tg-ws-proxy right
 ```
 
-Если плагин лежит в git-репозитории с remote:
+Для разработки (правки на месте) — симлинк вместо клона:
 
 ```bash
-omarchy plugin add https://github.com/doopath/omarchy-tg-ws-proxy.git --enable --yes
+ln -sfn ~/Files/code/omarchy-tg-ws-proxy ~/.config/omarchy/plugins/doopath.tg-ws-proxy
+omarchy-shell shell rescanPlugins
+omarchy plugin enable doopath.tg-ws-proxy right
 ```
 
 Юнит должен существовать до включения виджета — иначе иконка будет в состоянии
